@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Cosmic Dark Theme */
+    --background: 210 45% 8%;  /* #0F1724 */
+    --foreground: 210 40% 98%;
+    --card: 210 45% 8%;
+    --card-foreground: 210 40% 98%;
+    --popover: 210 45% 8%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Primary Gradient Colors */
+    --primary: 248 75% 28%;  /* #2B1A72 */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 254 75% 64%;  /* #7C4DFF */
+    --secondary-foreground: 210 40% 98%;
+    --accent: 174 100% 36%;  /* #00B5A6 */
+    --accent-foreground: 210 40% 98%;
+    
+    /* Accent Colors */
+    --star-gold: 44 96% 67%;  /* #FFC857 */
+    --star-gold-foreground: 26 83% 14%;
+    --coral: 0 82% 70%;  /* #FF6B6B */
+    --coral-foreground: 210 40% 98%;
+    
+    --muted: 210 45% 12%;
+    --muted-foreground: 210 20% 65%;
+    --destructive: 0 82% 70%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 210 45% 15%;
+    --input: 210 45% 15%;
+    --ring: 254 75% 64%;
+    --chart-1: 44 96% 67%;
+    --chart-2: 174 100% 36%;
+    --chart-3: 254 75% 64%;
+    --chart-4: 0 82% 70%;
+    --chart-5: 248 75% 28%;
+    --radius: 0.75rem;
+    
+    /* Gradient Definitions */
+    --gradient-cosmic: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)), hsl(var(--accent)));
+    --gradient-galaxy: radial-gradient(ellipse at center, hsl(var(--background)) 0%, hsl(210 45% 4%) 70%, hsl(220 50% 2%) 100%);
+    
+    /* Glow Effects */
+    --glow-primary: 0 0 20px hsl(var(--primary) / 0.4), 0 0 40px hsl(var(--primary) / 0.2);
+    --glow-secondary: 0 0 20px hsl(var(--secondary) / 0.4), 0 0 40px hsl(var(--secondary) / 0.2);
+    --glow-accent: 0 0 20px hsl(var(--accent) / 0.4), 0 0 40px hsl(var(--accent) / 0.2);
+    --glow-gold: 0 0 20px hsl(var(--star-gold) / 0.4), 0 0 40px hsl(var(--star-gold) / 0.2);
+    
+    /* Transitions */
+    --transition-glow: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 215 100% 4%;
+    --foreground: 0 0% 98%;
+    --card: 240 30% 6% / 0.8;
+    --card-foreground: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background-image: var(--gradient-galaxy);
+    min-height: 100vh;
+  }
+
+  /* Cosmic Utilities */
+  .glass-card {
+    @apply backdrop-blur-md border border-border/30 shadow-2xl;
+    background: hsl(var(--card));
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-secondary { 
+    box-shadow: var(--glow-secondary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+
+  .transition-glow {
+    transition: var(--transition-glow);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .gradient-text {
+    background: var(--gradient-cosmic);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .floating-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite alternate;
+  }
+
+  .starfield {
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(174, 100, 36, 0.8), transparent),
+      radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(352, 100, 70, 0.6), transparent),
+      radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 20s linear infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0% { box-shadow: var(--glow-primary); }
+  100% { box-shadow: var(--glow-primary), var(--glow-secondary); }
+}
+
+@keyframes twinkle {
+  0% { background-position: 0 0; }
+  100% { background-position: -200px 0; }
+}
